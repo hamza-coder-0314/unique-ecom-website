@@ -52,3 +52,80 @@ function conform() {
 
     }
 }
+
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    let signupForm = document.getElementById("signupForm");
+
+    if (signupForm) {
+
+        signupForm.addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            let username = document.getElementById("username").value;
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+            let confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (password !== confirmPassword) {
+                alert("Password does not match!");
+                return;
+            }
+
+            localStorage.setItem("signupemail", email);
+            localStorage.setItem("signuppassword", password);
+
+
+            alert("Signup Successful!");
+
+            window.location.href = "login.html";
+        });
+
+    }
+
+
+    let loginForm = document.getElementById("loginForm");
+
+    if (loginForm) {
+
+        loginForm.addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+
+
+
+            if (!email && !password) {
+                alert("Please Signup First!");
+                window.location.href = "index.html";
+                return;
+            }
+
+
+            let localEmail = localStorage.getItem("signupemail")
+            let localPassword = localStorage.getItem("signuppassword")
+
+            if (email === localEmail && password === localPassword) {
+
+                alert("Login Successful!");
+
+                window.location.href = "index.html";
+
+            } else {
+
+                alert("Invalid Email or Password!");
+
+            }
+
+        });
+
+    }
+
+});
+

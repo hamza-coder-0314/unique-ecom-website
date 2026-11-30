@@ -18,22 +18,22 @@ let loginBtn = document.getElementById("login");
 let logoutBtn = document.getElementById("logout");
 let profileImg = document.getElementById("profile")
 
-logoutBtn.style.display = "none";
+// logoutBtn.style.display = "none";
 
 let localEmail = localStorage.getItem("signupemail")
 let localPassword = localStorage.getItem("signuppassword")
 
 if (localEmail === null && localPassword === null) {
-    
+
     logoutBtn.style.display = "none";
     profileImg.style.display = "none"
 
-    
-}else{
-    
-        loginBtn.style.display = "none"
-        signupBtn.style.display = "none"
-    
+
+} else {
+
+    loginBtn.style.display = "none"
+    signupBtn.style.display = "none"
+
 }
 function login() {
     console.log(loginEmail.value, loginPassword.value);
@@ -42,18 +42,72 @@ function login() {
     console.log(lgemail);
     let lgpassword = localStorage.getItem('signuppassword')
     console.log(lgpassword);
-
-
-    if (lgemail === loginEmail.value && lgpassword === loginPassword.value) {
-        alert("login success")
-        window.location.href = "index.html"
-    } else {
-        alert("email and password not correct")
-    }
-
 }
 function logout() {
     localStorage.removeItem("signupemail");
     localStorage.removeItem("signuppassword");
+}
+
+let productcount = document.getElementById("productcount")
+
+// productcount.value = 1;
+
+function increaseValue() {
+
+    let value = productcount.value
+
+    productcount.value = ++value
+
 
 }
+
+function decreaseValue() {
+
+    let value = productcount.value
+
+
+    if (productcount.value > 1) {
+        productcount.value = --value;
+
+    } else {
+        productcount.value = 1
+    }
+}
+
+let obj = {
+    productName: "ali",
+    productDetail: "sufyan",
+    productPrice: "apple",
+    productquantity: "mango",
+    productimg: "../http.flasah",
+
+}
+
+
+let productname = document.getElementById("productname");
+let productprice = document.getElementById("productprice");
+
+function addtocard() {
+    let obj = {
+        productName: productname.innerText,
+        productPrice: productprice.innerText,
+        product: "apple",
+        productquantity: productcount.value,
+        productimg: "../http.flasah",
+
+    }
+    localStorage.setItem("productdeta",JSON.stringify(obj) );
+    alert("card add sucessfully")
+    console.log(JSON.stringify(obj) );
+}
+
+
+
+let prodname = document.getElementById("prodname")
+
+let productData = localStorage.getItem("productdeta");
+
+console.log(JSON.parse(productData));
+let pdata = JSON.parse(productData)
+
+prodname.innerText = pdata.productName
