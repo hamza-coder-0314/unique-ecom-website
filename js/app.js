@@ -86,13 +86,13 @@ let obj = {
 
 let productname = document.getElementById("productname");
 let productprice = document.getElementById("productprice");
+let productdetail = document.getElementById("productdetail")
 
 function addtocard() {
     let obj = {
         productName: productname.innerText,
         productPrice: productprice.innerText,
-        product: "apple",
-        productquantity: productcount.value,
+        productquantity: productdetail.innerText,
         productimg: "../http.flasah",
 
     }
