@@ -74,31 +74,33 @@ function decreaseValue() {
     }
 }
 
-let obj = {
-    productName: "ali",
-    productDetail: "sufyan",
-    productPrice: "apple",
-    productquantity: "mango",
-    productimg: "../http.flasah",
+// let obj = {
+//     productName: "ali",
+//     productDetail: "sufyan",
+//     productPrice: "apple",
+//     productquantity: "mango",
+//     productimg: "../http.flasah",
 
-}
+// }
 
 
 let productname = document.getElementById("productname");
 let productprice = document.getElementById("productprice");
 let productdetail = document.getElementById("productdetail")
 
+
 function addtocard() {
     let obj = {
         productName: productname.innerText,
         productPrice: productprice.innerText,
-        productquantity: productdetail.innerText,
+        productdescription: productdetail.innerText,
         productimg: "../http.flasah",
+        
 
     }
-    localStorage.setItem("productdeta",JSON.stringify(obj) );
+    localStorage.setItem("productdeta", JSON.stringify(obj));
     alert("card add sucessfully")
-    console.log(JSON.stringify(obj) );
+    console.log(JSON.stringify(obj));
 }
 
 
