@@ -191,11 +191,13 @@ nav {
 }
 .card-container {
   display: flex;
+  align-items: center;
   gap: 25px;
   align-items: center;
   flex-wrap: wrap;
   justify-content: center;
   max-width: 1200px;
+  margin-left: 10%;
 }
 
 .car-card {

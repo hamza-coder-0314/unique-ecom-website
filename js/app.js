@@ -87,6 +87,7 @@ function decreaseValue() {
 let productname = document.getElementById("productname");
 let productprice = document.getElementById("productprice");
 let productdetail = document.getElementById("productdetail")
+let productcolor = document.getElementById("productcolor")
 
 
 function addtocard() {
@@ -94,7 +95,8 @@ function addtocard() {
         productName: productname.innerText,
         productPrice: productprice.innerText,
         productdescription: productdetail.innerText,
-        productimg: "../http.flasah",
+        productcolor: productcolor.innerText,
+        // productimg: productimg.src/img/images (3).jpg,
         
 
     }

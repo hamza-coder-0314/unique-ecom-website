@@ -6,10 +6,11 @@
     <title>BMW M4 Competition Details</title>
     <link rel="stylesheet" href="card3.css">
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+    integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
 <body>
-
-
     
     <nav>
       <a href="./index.html" class="logo">
@@ -105,25 +106,15 @@
             body that gives it an aggressive road presence.
         </p>
 
-        <h2>Interior & Comfort</h2>
-
-        <p>
-            Inside, the M4 offers premium sports seats, a modern digital
-            display, advanced infotainment system, luxury finishing
-            and comfortable seating for an enjoyable driving experience.
-        </p>
-
-        <h2>Key Features</h2>
-
-        <ul>
-            <li>Premium Leather Sports Seats</li>
-            <li>Advanced Navigation System</li>
-            <li>Digital Instrument Cluster</li>
-            <li>LED Headlights</li>
-            <li>Powerful Twin-Turbo Engine</li>
-            <li>Advanced Safety Technology</li>
-            <li>Sport Driving Modes</li>
-        </ul>
+          <label>Choose a Color:</label>
+        <select>
+          <option>balck</option>
+          <option>white</option>
+          <option>grey</option>
+          <option>red</option>
+          <option>blue</option>
+        </select>
+      </div>
 
         <a href="javascript:history.back()" class="back-btn">
             Back to Cars
@@ -131,14 +122,85 @@
          <a href="../htmlfile/checkout.html" class="btn">
             Buy Now 
         </a>
-        <a href="" class="btn">
-            Add to card 
-        </a>
+        <button class="btn" onclick="addtocard()">
+        Add to card
+      </button>
+
+      <i class="fa-solid fa-minus" id="minus" onclick="decreaseValue()"></i>
+      <input type="number" name="number" id="productcount">
+      <i class="fa-solid fa-plus" id="plus" onclick="increaseValue()"></i>
+
 
     </div>
-<script src="../js/script.js"></script>
-<script src="../js/app.js"></script>
 </section>
+<footer class="main-footer">
 
+    <div class="footer-container">
+      <div class="footer-about">
+        <h2 class="footer-logo">LUXE<span>DRIVE</span></h2>
+
+        <p>
+          Discover the world of luxury automobiles, iconic supercars
+          and futuristic concept vehicles. We bring together
+          innovation, performance and timeless automotive design.
+        </p>
+
+        <div class="social-links">
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="YouTube">YT</a>
+          <a href="#" aria-label="LinkedIn">IN</a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#cars">Our Cars</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h3>Explore Cars</h3>
+        <ul>
+          <li><a href="#cars">Luxury SUVs</a></li>
+          <li><a href="#cars">Supercars</a></li>
+          <li><a href="#cars">Sports Cars</a></li>
+          <li><a href="#cars">Concept Cars</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h3>Get In Touch</h3>
+
+        <p><span>Location:</span> Karachi, Pakistan</p>
+        <p><span>Email:</span> info@luxecars.com</p>
+        <p><span>Phone:</span> +92 300 1234567</p>
+
+        <a href="./contact.html" class="footer-btn">
+          Contact Us →
+        </a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        © 2026 LUXEDRIVE. All Rights Reserved.
+      </p>
+
+      <div class="bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms & Conditions</a>
+      </div>
+    </div>
+
+  </footer>
+<!-- =============footer end================ -->
+  <script src="../js/app.js"></script>
+  <script src="../js/script.js"></script>
 </body>
 </html>

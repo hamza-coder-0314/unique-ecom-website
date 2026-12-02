@@ -6,6 +6,9 @@
     <title>BMW M4 Competition Details</title>
     <link rel="stylesheet" href="card2.css">
     <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+    integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
 </head>
 <body>
     <nav>
@@ -103,25 +106,17 @@
             body that gives it an aggressive road presence.
         </p>
 
-        <h2>Interior & Comfort</h2>
+        
+        <label>Choose a Color:</label>
+        <select>
+          <option>balck</option>
+          <option>white</option>
+          <option>grey</option>
+          <option>red</option>
+          <option>blue</option>
+        </select>
+      </div>
 
-        <p>
-            Inside, the M4 offers premium sports seats, a modern digital
-            display, advanced infotainment system, luxury finishing
-            and comfortable seating for an enjoyable driving experience.
-        </p>
-
-        <h2>Key Features</h2>
-
-        <ul>
-            <li>Premium Leather Sports Seats</li>
-            <li>Advanced Navigation System</li>
-            <li>Digital Instrument Cluster</li>
-            <li>LED Headlights</li>
-            <li>Powerful Twin-Turbo Engine</li>
-            <li>Advanced Safety Technology</li>
-            <li>Sport Driving Modes</li>
-        </ul>
 
         <a href="javascript:history.back()" class="back-btn">
             Back to Cars
@@ -129,9 +124,14 @@
          <a href="../htmlfile/checkout.html" class="btn">
             Buy Now 
         </a>
-        <a href="" class="btn">
-            Add to card 
-        </a>
+         <button class="btn" onclick="addtocard()">
+        Add to card
+      </button>
+
+      <i class="fa-solid fa-minus" id="minus" onclick="decreaseValue()"></i>
+      <input type="number" name="number" id="productcount">
+      <i class="fa-solid fa-plus" id="plus" onclick="increaseValue()"></i>
+
     </div>
 </section>
  <footer class="main-footer">
