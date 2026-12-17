@@ -86,8 +86,10 @@ function decreaseValue() {
 
 let productname = document.getElementById("productname");
 let productprice = document.getElementById("productprice");
-let productdetail = document.getElementById("productdetail")
-let productcolor = document.getElementById("productcolor")
+let productdetail = document.getElementById("productdetail");
+let productcolor = document.getElementById("productcolor");
+let images = document.getElementById("images")
+let pro = document.getElementById("productcount")
 
 
 function addtocard() {
@@ -95,9 +97,9 @@ function addtocard() {
         productName: productname.innerText,
         productPrice: productprice.innerText,
         productdescription: productdetail.innerText,
-        productcolor: productcolor.innerText,
-        // productimg: productimg.src/img/images (3).jpg,
-        
+        productcolor: productcolor.value,
+        images: images.src,
+        productcount: productcount.value
 
     }
     localStorage.setItem("productdeta", JSON.stringify(obj));
