@@ -112,17 +112,17 @@ function addtocard() {
     console.log(JSON.stringify(obj));
 }
 
-let prodname = document.getElementById("prodname")
+// let prodname = document.getElementById("prodname")
 
-let productData = localStorage.getItem("productdeta");
-if (!productData) {
+// let productData = localStorage.getItem("productdeta");
+// if (!productData) {
 
-    console.log(JSON.parse(productData));
-    let pdata = JSON.parse(productData)
+//     console.log(JSON.parse(productData));
+//     let pdata = JSON.parse(productData)
 
-    prodname.innerText = pdata.productName
+//     prodname.innerText = pdata.productName
 
-}
+// }
 
 
 // ================login work start==================
