@@ -50,11 +50,11 @@ input {
 }
 
 input:focus {
-    border-color: #5cb85c;
+    border-color: #000000;
 }
 
 button {
-    background-color: #5cb85c;
+    background-color: #18249f;
     color: white;
     border: none;
     padding: 10px;
@@ -64,7 +64,7 @@ button {
 }
 
 button:hover {
-    background-color: #449d44;
+    background-color: #18249f;
 }
 
 #message {
@@ -81,7 +81,7 @@ button:hover {
 }
 
 .signup-link a {
-    color: #5cb85c;
+    color: #18249f;
     text-decoration: none;
     font-weight: bold;
 }

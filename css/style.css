@@ -67,38 +67,6 @@ nav {
   color: #5549ed;
 }
 
-.dropdown {
-  position: relative;
-}
-
-.dropdown>a::after {
-  content: "⌄";
-  margin-left: 5px;
-  font-size: 20px;
-}
-
-.dropdown-menu {
-  display: none;
-  position: absolute;
-  top: 20px;
-  left: 0;
-  width: 135px;
-  background: white;
-  box-shadow: 0 5px 20px #00000018;
-  border-radius: 5px;
-  padding: 10px;
-  z-index: 5;
-}
-
-.dropdown-menu a {
-  display: block;
-  padding: 8px;
-}
-
-.dropdown:hover .dropdown-menu {
-  display: block;
-}
-
 .auth-button {
   display: flex;
   justify-content: center;
@@ -149,7 +117,7 @@ nav {
 @media (max-width: 1173px) {
 
   .hero-content {
-  width: 100%;
+  width: 48%;
   max-width: 450px;
 }
    
@@ -211,7 +179,7 @@ nav {
   flex-wrap: wrap;
   justify-content: center;
   max-width: 1200px;
-  margin-left: 10%;
+  margin-left: 6%;
 }
 
 .car-card {
