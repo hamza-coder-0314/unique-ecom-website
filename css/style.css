@@ -127,9 +127,11 @@ nav {
   min-height: 490px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   padding: 35px 6.2%;
   gap: 25px;
+  flex-wrap: wrap;
+
 }
 
 .hero-content {
@@ -143,6 +145,18 @@ nav {
   letter-spacing: -1px;
   font-weight: 600;
   margin-bottom: 14px;
+}
+@media (max-width: 1173px) {
+
+  .hero-content {
+  width: 100%;
+  max-width: 450px;
+}
+   
+.hero {
+  text-align: center;
+}
+
 }
 
 .hero-content p {

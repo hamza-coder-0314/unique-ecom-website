@@ -112,7 +112,7 @@ function addtocard() {
     console.log(JSON.stringify(obj));
 }
 
-// let prodname = document.getElementById("prodname")
+// let prodnam = document.getElementById("prodname")e
 
 // let productData = localStorage.getItem("productdeta");
 // if (!productData) {
