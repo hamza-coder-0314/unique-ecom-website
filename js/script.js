@@ -56,76 +56,76 @@ function conform() {
 
 
 
-document.addEventListener("DOMContentLoaded", function () {
+// document.addEventListener("DOMContentLoaded", function () {
 
-    let signupForm = document.getElementById("signupForm");
+//     let signupForm = document.getElementById("signupForm");
 
-    if (signupForm) {
+//     if (signupForm) {
 
-        signupForm.addEventListener("submit", function (e) {
+//         signupForm.addEventListener("submit", function (e) {
 
-            e.preventDefault();
+//             e.preventDefault();
 
-            let username = document.getElementById("username").value;
-            let email = document.getElementById("email").value;
-            let password = document.getElementById("password").value;
-            let confirmPassword = document.getElementById("confirmPassword").value;
+//             let username = document.getElementById("username").value;
+//             let email = document.getElementById("email").value;
+//             let password = document.getElementById("password").value;
+//             let confirmPassword = document.getElementById("confirmPassword").value;
 
-            if (password !== confirmPassword) {
-                alert("Password does not match!");
-                return;
-            }
+//             if (password !== confirmPassword) {
+//                 alert("Password does not match!");
+//                 return;
+//             }
 
-            localStorage.setItem("signupemail", email);
-            localStorage.setItem("signuppassword", password);
-
-
-            alert("Signup Successful!");
-
-            window.location.href = "login.html";
-        });
-
-    }
+//             localStorage.setItem("signupemail", email);
+//             localStorage.setItem("signuppassword", password);
 
 
-    let loginForm = document.getElementById("loginForm");
+//             alert("Signup Successful!");
 
-    if (loginForm) {
+//             window.location.href = "login.html";
+//         });
 
-        loginForm.addEventListener("submit", function (e) {
-
-            e.preventDefault();
-
-            let email = document.getElementById("email").value;
-            let password = document.getElementById("password").value;
+//     }
 
 
+//     let loginForm = document.getElementById("loginForm");
 
-            if (!email && !password) {
-                alert("Please Signup First!");
-                window.location.href = "index.html";
-                return;
-            }
+//     if (loginForm) {
+
+//         loginForm.addEventListener("submit", function (e) {
+
+//             e.preventDefault();
+
+//             let email = document.getElementById("email").value;
+//             let password = document.getElementById("password").value;
 
 
-            let localEmail = localStorage.getItem("signupemail")
-            let localPassword = localStorage.getItem("signuppassword")
 
-            if (email === localEmail && password === localPassword) {
+//             if (!email && !password) {
+//                 alert("Please Signup First!");
+//                 window.location.href = "index.html";
+//                 return;
+//             }
 
-                alert("Login Successful!");
 
-                window.location.href = "index.html";
+//             let localEmail = localStorage.getItem("signupemail")
+//             let localPassword = localStorage.getItem("signuppassword")
 
-            } else {
+//             if (email === localEmail && password === localPassword) {
 
-                alert("Invalid Email or Password!");
+//                 alert("Login Successful!");
 
-            }
+//                 window.location.href = "index.html";
 
-        });
+//             } else {
 
-    }
+//                 alert("Invalid Email or Password!");
 
-});
+//             }
+
+//         });
+
+//     }
+
+// });
 

@@ -2,7 +2,10 @@
 let email = document.getElementById("email");
 let password = document.getElementById("password")
 let loginEmail = document.getElementById("loginemail")
-let loginPassword = document.getElementById("loginpassword")
+let loginPassword = document.getElementById("loginpassword");
+
+const token = localStorage.getItem("token")
+// console.log(localStorage.getItem("token"));
 
 function signUp() {
     console.log(email.value, password.value);
@@ -23,29 +26,31 @@ let profileImg = document.getElementById("profile")
 let localEmail = localStorage.getItem("signupemail")
 let localPassword = localStorage.getItem("signuppassword")
 
-if (localEmail === null && localPassword === null) {
+// if (token) {
 
-    logoutBtn.style.display = "none";
-    profileImg.style.display = "none"
+    // logoutBtn.style.display = "none";
+    // profileImg.style.display = "none"
 
 
-} else {
+// } else {
 
-    loginBtn.style.display = "none"
-    signupBtn.style.display = "none"
+//     signupBtn.style.display = "none"
+//     loginBtn.style.display = "none"
 
-}
-function login() {
-    console.log(loginEmail.value, loginPassword.value);
+// }
+// function login() {
+//     console.log(loginEmail.value, loginPassword.value);
 
-    let lgemail = localStorage.getItem('signupemail')
-    console.log(lgemail);
-    let lgpassword = localStorage.getItem('signuppassword')
-    console.log(lgpassword);
-}
+//     let lgemail = localStorage.getItem('signupemail')
+//     console.log(lgemail);
+//     let lgpassword = localStorage.getItem('signuppassword')
+//     console.log(lgpassword);
+// }
 function logout() {
     localStorage.removeItem("signupemail");
     localStorage.removeItem("signuppassword");
+    localStorage.removeItem("token")
+    window.location.href = "login.html"
 }
 
 let productcount = document.getElementById("productcount")
@@ -107,13 +112,139 @@ function addtocard() {
     console.log(JSON.stringify(obj));
 }
 
-
-
 let prodname = document.getElementById("prodname")
 
 let productData = localStorage.getItem("productdeta");
+if (!productData) {
 
-console.log(JSON.parse(productData));
-let pdata = JSON.parse(productData)
+    console.log(JSON.parse(productData));
+    let pdata = JSON.parse(productData)
 
-prodname.innerText = pdata.productName
+    prodname.innerText = pdata.productName
+
+}
+
+
+// ================login work start==================
+
+let username = document.getElementById('username');
+let Password = document.getElementById('password');
+
+async function Login() {
+    // console.log("hello world");
+
+
+
+
+    try {
+
+        let response = await fetch('https://dummyjson.com/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+
+                username: username.value,
+                password: password.value,
+                expiresInMins: 30,
+               
+            }),
+            credentials: 'include' // Include cookies (e.g., accessToken) in the request
+        })
+
+        const result = await response.json();
+
+        if (result.message === "Invalid credentials") {
+            alert("Invalid credentials")
+            console.log(result.message);
+            
+        }else{
+            
+        console.log(username.value);
+        console.log(password.value);
+
+        alert("login success")
+        
+        localStorage.setItem("token", result.accessToken);
+        window.location.href = "profile.html"
+        }
+    } catch {
+
+        console.log("error");
+    }
+}
+
+
+
+
+function decodeJwt(token) {
+    try {
+        // 1. Get the payload (the second part between the dots)
+        const base64Url = token.split('.')[1];
+
+        // 2. Convert Base64Url to standard Base64
+        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+
+        // 3. Decode Base64 and handle UTF-8/Unicode characters safely
+        const jsonPayload = decodeURIComponent(
+            window.atob(base64)
+                .split('')
+                .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+                .join('')
+        );
+
+        return JSON.parse(jsonPayload);
+    } catch (error) {
+        console.error("Invalid JWT token:", error);
+        return null;
+    }
+}
+
+// Example usage in script.js:
+
+
+if (token) {
+
+    const decodedData = decodeJwt(token);
+
+
+    let image = document.getElementById("image")
+    let id = document.getElementById("id")
+    let head = document.getElementById("head")
+    let title = document.getElementById("title")
+    let gender = document.getElementById("gender")
+    let iat = document.getElementById("iat")
+    let exp = document.getElementById("exp")
+    let susername = document.getElementById("username")
+
+    susername.innerText = decodedData.username
+    image.src = decodedData.image
+    id.innerText = decodedData.id
+    head.innerText = decodedData.firstName
+    title.innerText = decodedData.lastName
+    email.innerText = decodedData.email
+    gender.innerText = decodedData.gender
+    iat.innerText = decodedData.iat
+    exp.innerText = decodedData.exp
+
+    console.log(decodedData);
+
+
+
+
+}
+
+
+
+// ================login work end==================
+
+
+
+
+// if (!token) {
+
+//     window.location.href = "login.html"
+//     // { sub: "1234567890", name: "John Doe", iat: 1516239022 }
+// } else {
+
+//     window.location.href = "index.html"
+// }
