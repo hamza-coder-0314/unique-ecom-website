@@ -4,7 +4,7 @@
   box-sizing: border-box;
 }
 
-body {
+ body {
   font-family: Arial, Helvetica, sans-serif;
   min-height: 100vh;
   padding: 5px 8px 8px;
@@ -25,7 +25,18 @@ nav {
   align-items: center;
   justify-content: space-between;
   padding: 0 6.2%;
-  border-bottom: 1px solid #f1f1f1;
+
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #404040;
+  z-index: 1000; /* Taake navbar baaki content ke upar rahe */
+}
+
+body {
+  padding-top: 60px;
 }
 
 .logo {
@@ -35,6 +46,7 @@ nav {
   font-weight: bold;
   color: #171a30;
   text-decoration: none;
+  color: white;
 }
 
 .logo-icon {
@@ -54,6 +66,7 @@ nav {
   align-items: center;
   gap: 23px;
   list-style: none;
+  color: white;
 }
 
 .nav-links a {
@@ -61,6 +74,7 @@ nav {
   font-size: 20px;
   color: #171717;
   transition: color 0.3s;
+  color: white;
 }
 
 .nav-links a:hover {
