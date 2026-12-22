@@ -193,8 +193,8 @@ body {
   align-items: center;
   flex-wrap: wrap;
   justify-content: center;
-  max-width: 1200px;
-  margin-left: 6%;
+  max-width: 100%;
+  /* margin-left: 6%; */
   margin-top: 100px;
 }
 
@@ -209,16 +209,21 @@ body {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+.car-card img{
+  height: 300px;
+  width: 100%;
+}
+
 .car-card:hover {
   transform: translateY(-8px);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
 }
 
-.car-img {
+/* .car-img {
   width: 90%;
   height: 40px;
   object-fit: cover;
-}
+} */
 
 .car-content {
   padding: 20px;
