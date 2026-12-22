@@ -128,6 +128,11 @@ body {
   font-weight: 600;
   margin-bottom: 14px;
 }
+
+.imgwork{
+  width: 100%;
+  padding: 10%;
+}
 @media (max-width: 1173px) {
 
   .hero-content {
