@@ -116,10 +116,10 @@ body {
 
 }
 
-.hero-content {
-  width: 48%;
+/* .hero-content { */
+  /* width: 48%; */
   /* max-width: 450px; */
-}
+/* } */
 
 .hero-content h1 {
   font-size: clamp(27px, 3.2vw, 38px);
