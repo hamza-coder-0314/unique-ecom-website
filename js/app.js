@@ -182,16 +182,7 @@ async function getdata(params) {
 
         let products = await result.products;
         console.log(products);
-        const queryParams = new URLSearchParams(window.location.search);
-        // 2. Get the values using the exact key names
-        const productId = queryParams.get("id");
-        let data = products.filter(product => {
-            return (
-                product.id === Number(productId)
-            )
-        });
 
-        console.log(data);
 
 
 
